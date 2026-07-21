@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Usama | Electrical Engineer — Solar PV Design</title>
+<meta name="description" content="Electrical Engineer specialising in commercial &amp; industrial solar PV design, from 100kW to 12MW. Based in Dundalk, Ireland. Registered Engineer, Pakistan Engineering Council.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0c0f12;
+    --panel: #12161b;
+    --panel-2: #171c22;
+    --ink: #eef1f3;
+    --ink-muted: #8d98a1;
+    --ink-faint: #5b656d;
+    --amber: #f2a93b;
+    --amber-dim: #7a5c26;
+    --blue: #5b87ac;
+    --line: #23282e;
+    --grid: rgba(91,135,172,0.07);
+    --max: 1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* Title-block header, styled like a drawing sheet stamp */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(12,15,18,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:var(--max); margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:600; font-size:15px;}
+  .brand .mark{
+    width:28px; height:28px; border:1px solid var(--amber); border-radius:3px;
+    display:flex; align-items:center; justify-content:center; color:var(--amber); font-size:12px; font-family:'IBM Plex Mono';
+  }
+  nav ul{list-style:none; display:flex; gap:26px;}
+  nav a{font-size:13px; color:var(--ink-muted); font-family:'IBM Plex Mono'; letter-spacing:0.02em;}
+  nav a:hover{color:var(--amber);}
+  .navbar .cta{
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber);
+    border:1px solid var(--amber-dim); padding:8px 14px; border-radius:3px;
+  }
+  .navbar .cta:hover{background:var(--amber); color:#12161b; border-color:var(--amber);}
+  @media (max-width:820px){ nav{display:none;} }
+
+  /* Section scaffolding — drawing-sheet frame */
+  section{padding:96px 0; border-bottom:1px solid var(--line); position:relative;}
+  .sheet-label{
+    display:flex; align-items:center; gap:14px; margin-bottom:44px;
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--ink-faint); letter-spacing:0.06em;
+  }
+  .sheet-label .dwg{color:var(--amber);}
+  .sheet-label::after{content:''; flex:1; height:1px; background:var(--line);}
+  .sheet-title{font-size:32px; margin-bottom:8px;}
+
+  /* HERO */
+  .hero{padding:120px 0 100px; border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{font-family:'IBM Plex Mono'; color:var(--amber); font-size:13px; letter-spacing:0.08em; margin-bottom:18px; display:flex; align-items:center; gap:8px;}
+  .eyebrow .dot{width:6px; height:6px; background:var(--amber); border-radius:50%; display:inline-block;}
+  .hero h1{font-size:52px; line-height:1.08; margin-bottom:18px;}
+  .hero h1 span{color:var(--amber);}
+  .hero p.lede{color:var(--ink-muted); font-size:16px; max-width:520px; margin-bottom:30px;}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:34px;}
+  .tag{
+    font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--blue);
+    border:1px solid rgba(91,135,172,0.35); padding:5px 10px; border-radius:3px;
+    background:rgba(91,135,172,0.06);
+  }
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono'; font-size:13px; padding:12px 20px; border-radius:3px;
+    border:1px solid var(--amber); color:var(--amber);
+  }
+  .btn.solid{background:var(--amber); color:#12161b;}
+  .btn:hover{opacity:0.85;}
+
+  /* SLD hero diagram — signature element */
+  .sld{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:26px;
+  }
+  .sld-title{display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:11px; color:var(--ink-faint); margin-bottom:18px;}
+  .sld svg{width:100%; height:auto; display:block;}
+  .sld-note{margin-top:16px; display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--ink-faint);}
+  .flow-dot{ animation: dash 3.2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -120; } }
+  @media (prefers-reduced-motion: reduce){ .flow-dot{ animation:none; } }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 0.7fr; gap:60px;}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--ink-muted); margin-bottom:16px; font-size:15.5px;}
+  .stat-block{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .stat{background:var(--panel); padding:22px;}
+  .stat .num{font-family:'Space Grotesk'; font-size:26px; color:var(--amber);}
+  .stat .label{font-family:'IBM Plex Mono'; font-size:11px; color:var(--ink-faint); margin-top:4px;}
+
+  /* COMPETENCIES */
+  .comp-list{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  @media (max-width:760px){ .comp-list{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .comp-list{grid-template-columns:1fr;} }
+  .comp{background:var(--panel); padding:20px; font-size:14px; display:flex; gap:10px; align-items:flex-start;}
+  .comp .idx{font-family:'IBM Plex Mono'; color:var(--amber); font-size:11px; margin-top:2px;}
+
+  /* SKILLS */
+  .skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:900px){ .skill-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .skill-grid{grid-template-columns:1fr;} }
+  .skill-card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:22px;}
+  .skill-card h4{font-size:14px; color:var(--amber); margin-bottom:10px; font-family:'IBM Plex Mono'; letter-spacing:0.02em;}
+  .skill-card p{color:var(--ink-muted); font-size:13.5px;}
+
+  /* EXPERIENCE */
+  .job{display:grid; grid-template-columns:220px 1fr; gap:34px; padding:34px 0; border-top:1px solid var(--line);}
+  .job:first-of-type{border-top:none;}
+  @media (max-width:760px){ .job{grid-template-columns:1fr; gap:10px;} }
+  .job-meta .role{font-size:19px; margin-bottom:4px;}
+  .job-meta .company{color:var(--blue); font-size:14px; margin-bottom:8px;}
+  .job-meta .date{font-family:'IBM Plex Mono'; font-size:12px; color:var(--ink-faint);}
+  .job ul{list-style:none; margin-top:4px;}
+  .job li{position:relative; padding-left:18px; margin-bottom:10px; color:var(--ink-muted); font-size:14.5px;}
+  .job li::before{content:'▸'; position:absolute; left:0; color:var(--amber); font-size:12px; top:2px;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:900px){ .proj-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:20px; display:flex; flex-direction:column; gap:8px;}
+  .proj-card .cap{font-family:'Space Grotesk'; color:var(--amber); font-size:22px;}
+  .proj-card .site{font-size:14px;}
+  .proj-card .scope{font-family:'IBM Plex Mono'; font-size:11px; color:var(--ink-faint);}
+  .proj-note{margin-top:18px; font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--ink-faint); text-align:center;}
+
+  /* EDUCATION */
+  .edu-row{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){ .edu-row{grid-template-columns:1fr;} }
+  .edu-card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:24px;}
+  .edu-card .date{font-family:'IBM Plex Mono'; font-size:11px; color:var(--amber); margin-bottom:8px;}
+  .edu-card h4{font-size:17px; margin-bottom:4px;}
+  .edu-card .school{color:var(--ink-muted); font-size:13.5px; margin-bottom:10px;}
+  .edu-card p{color:var(--ink-faint); font-size:13px;}
+  .reg-strip{margin-top:18px; padding:16px 20px; border:1px solid var(--amber-dim); background:rgba(242,169,59,0.05); border-radius:6px; font-family:'IBM Plex Mono'; font-size:13px; color:var(--amber);}
+
+  /* ADDITIONAL */
+  .add-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:820px){ .add-grid{grid-template-columns:1fr;} }
+  .add-card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:20px;}
+  .add-card h4{font-size:13px; color:var(--blue); font-family:'IBM Plex Mono'; margin-bottom:10px;}
+  .add-card p, .add-card li{color:var(--ink-muted); font-size:13.5px; margin-bottom:6px; list-style:none;}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-card{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:22px; display:flex; justify-content:space-between; align-items:center;}
+  .contact-card .k{font-family:'IBM Plex Mono'; font-size:11px; color:var(--ink-faint); margin-bottom:6px;}
+  .contact-card .v{font-size:15px;}
+  .contact-card a.v:hover{color:var(--amber);}
+
+  footer{padding:40px 0; text-align:center; font-family:'IBM Plex Mono'; font-size:12px; color:var(--ink-faint);}
+  footer .mark{color:var(--amber);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="navbar">
+    <div class="brand"><span class="mark">M</span> MUHAMMAD USAMA</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> AVAILABLE · IRELAND / EU · STAMP 1G</div>
+      <h1>Muhammad Usama.<br>Electrical Engineer — <span>Solar PV Design.</span></h1>
+      <p class="lede">Designing, installing, and commissioning commercial &amp; industrial solar PV systems from 100kW to 12MW since 2018 — across Pakistan, Canada, and Ireland. Registered Engineer, Pakistan Engineering Council.</p>
+      <div class="tags">
+        <span class="tag">PVsyst</span>
+        <span class="tag">Helioscope</span>
+        <span class="tag">PV*SOL</span>
+        <span class="tag">AutoCAD Electrical</span>
+        <span class="tag">ETAP</span>
+        <span class="tag">Solargraf</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn solid" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="sld">
+      <div class="sld-title"><span>DWG-00 · SINGLE LINE DIAGRAM</span><span>SCALE N.T.S.</span></div>
+      <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .ln{stroke:#3d454d; stroke-width:1.5; fill:none;}
+            .lbl{font-family:'IBM Plex Mono', monospace; font-size:9px; fill:#8d98a1;}
+            .box{fill:#171c22; stroke:#3d454d; stroke-width:1.2;}
+          </style>
+        </defs>
+        <!-- PV array -->
+        <rect x="16" y="30" width="50" height="34" class="box"/>
+        <line x1="22" y1="36" x2="60" y2="36" class="ln"/>
+        <line x1="22" y1="44" x2="60" y2="44" class="ln"/>
+        <line x1="22" y1="52" x2="60" y2="52" class="ln"/>
+        <text x="18" y="80" class="lbl">PV ARRAY</text>
+
+        <!-- line to inverter -->
+        <path d="M66 47 H130" class="ln flow-dot" stroke-dasharray="4 4"/>
+        <circle cx="97" cy="47" r="2" fill="#f2a93b"/>
+
+        <!-- Inverter -->
+        <rect x="130" y="30" width="60" height="34" class="box"/>
+        <text x="140" y="51" class="lbl">INVERTER</text>
+        <text x="132" y="80" class="lbl">DC / AC</text>
+
+        <path d="M190 47 H250" class="ln flow-dot" stroke-dasharray="4 4"/>
+        <circle cx="220" cy="47" r="2" fill="#f2a93b"/>
+
+        <!-- BESS branch -->
+        <path d="M160 64 V100 H80 V64" class="ln"/>
+        <rect x="55" y="100" width="50" height="28" class="box"/>
+        <text x="63" y="118" class="lbl">BESS</text>
+
+        <!-- Meter -->
+        <rect x="250" y="30" width="55" height="34" class="box"/>
+        <text x="260" y="51" class="lbl">METER</text>
+
+        <path d="M305 47 H365" class="ln flow-dot" stroke-dasharray="4 4"/>
+        <circle cx="335" cy="47" r="2" fill="#f2a93b"/>
+
+        <!-- Grid -->
+        <rect x="365" y="30" width="40" height="34" class="box"/>
+        <text x="372" y="51" class="lbl">GRID</text>
+
+        <!-- genset branch -->
+        <path d="M275 64 V100 H365 V64" class="ln"/>
+        <rect x="340" y="100" width="55" height="28" class="box"/>
+        <text x="348" y="118" class="lbl">GENSET</text>
+
+        <!-- baseline -->
+        <line x1="16" y1="160" x2="405" y2="160" class="ln"/>
+        <text x="16" y="176" class="lbl">100kW – 12MW · COMMERCIAL / INDUSTRIAL SCALE</text>
+        <text x="16" y="192" class="lbl">IEC / IEEE COMPLIANT · GRID-TIED · HYBRID</text>
+      </svg>
+      <div class="sld-note"><span>DRAWN: M. USAMA</span><span>REV A · 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-01</span><span>ABOUT</span></div>
+    <h2 class="sheet-title">Profile</h2>
+    <div class="about-grid">
+      <div>
+        <p>Electrical Engineer with combined experience since 2018 across the design, installation, project management, and commissioning of commercial and industrial-scale solar PV systems (100kW to 10MW), and the design, installation, and maintenance of electrical infrastructure in safety-critical industrial environments.</p>
+        <p>Experience gained at Nippon Energy Pvt. Ltd., Ontario Net Zero (Canada), NRTC Energies Pvt Ltd, and Al-Barkat Rice Mills (Electricity Generation Plant), complemented by an earlier electrical apprenticeship at Fauji Fertilizer Bin Qasim. Skilled in developing SLDs, layouts, BOMs, cable sizing, and energy yield reports using PVsyst, Helioscope, PV*SOL, Solargraf, SketchUp, and AutoCAD Electrical, and in preparing techno-commercial proposals for national and international tenders.</p>
+        <p>Practical experience maintaining and troubleshooting switchgear, motor control centres, and control gear, supporting preventative and statutory periodical maintenance of electrical equipment, and working to hazardous area classification and HSE compliance requirements. Registered Engineer with the Pakistan Engineering Council, standards-driven with working knowledge of IEC/IEEE standards.</p>
+      </div>
+      <div class="stat-block">
+        <div class="stat"><div class="num">2018</div><div class="label">EXPERIENCE SINCE</div></div>
+        <div class="stat"><div class="num">12MW</div><div class="label">LARGEST DESIGN</div></div>
+        <div class="stat"><div class="num">250+</div><div class="label">RESIDENTIAL SYSTEMS</div></div>
+        <div class="stat"><div class="num">PEC</div><div class="label">REGISTERED ENGINEER</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-02</span><span>CORE COMPETENCIES</span></div>
+    <h2 class="sheet-title">What I Bring</h2>
+    <div class="comp-list">
+      <div class="comp"><span class="idx">01</span> Solar PV System Design &amp; Estimation</div>
+      <div class="comp"><span class="idx">02</span> Techno-Commercial Proposals &amp; Tendering</div>
+      <div class="comp"><span class="idx">03</span> Electrical Infrastructure Design &amp; Maintenance</div>
+      <div class="comp"><span class="idx">04</span> Switchgear, MCC &amp; Control Gear</div>
+      <div class="comp"><span class="idx">05</span> Statutory &amp; Preventative Maintenance</div>
+      <div class="comp"><span class="idx">06</span> Hazardous Area Classification</div>
+      <div class="comp"><span class="idx">07</span> HSE &amp; Standards Compliance (IEC/IEEE)</div>
+      <div class="comp"><span class="idx">08</span> Commissioning &amp; Handover</div>
+      <div class="comp"><span class="idx">09</span> Full Driving Licence</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-03</span><span>TECHNICAL SKILLS</span></div>
+    <h2 class="sheet-title">My Toolkit</h2>
+    <div class="skill-grid">
+      <div class="skill-card"><h4>SOLAR PV DESIGN</h4><p>System layouts, SLDs, BOMs, cable sizing, shading analysis, and energy yield reports using PVsyst, Helioscope, PV*SOL, Solargraf, and SketchUp.</p></div>
+      <div class="skill-card"><h4>ELECTRICAL MAINTENANCE</h4><p>Switchgear, motor control centres, control gear, preventative maintenance (PM) routines, statutory periodical maintenance.</p></div>
+      <div class="skill-card"><h4>GENERATION SYSTEMS</h4><p>LV and MV generation, distribution, and protection systems; transformers up to 12MVA; excitation systems.</p></div>
+      <div class="skill-card"><h4>HAZARDOUS AREA &amp; SAFETY</h4><p>Hazardous area classification, HSE-compliant technical standards, emergency load shedding systems.</p></div>
+      <div class="skill-card"><h4>ELECTRICAL DRAWINGS</h4><p>Single-line diagrams, MCC schematics, control schematics produced and updated in AutoCAD Electrical.</p></div>
+      <div class="skill-card"><h4>GRID INTEGRATION</h4><p>Grid-tied PV systems integrated with diesel gensets and battery energy storage systems (BESS), compliant with IEC/IEEE and local grid standards.</p></div>
+      <div class="skill-card"><h4>CRM &amp; PROPOSALS</h4><p>Techno-commercial proposals and tender documentation; CRM-driven design lifecycle management using HubSpot and Salesforce.</p></div>
+      <div class="skill-card"><h4>TROUBLESHOOTING</h4><p>Root-cause fault-finding and diagnosis on live plant and engineered systems.</p></div>
+      <div class="skill-card"><h4>SOFTWARE &amp; TOOLS</h4><p>PVsyst, Helioscope, PV*SOL, Solargraf, SketchUp, AutoCAD Electrical, ETAP, MATLAB/Simulink, Microsoft Office.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-04</span><span>PROFESSIONAL EXPERIENCE</span></div>
+    <h2 class="sheet-title">Where I've Worked</h2>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="role">Asst. Manager Designs &amp; Estimation</div>
+        <div class="company">Nippon Energy Pvt. Ltd. · Remote</div>
+        <div class="date">Jun 2025 – Present</div>
+      </div>
+      <ul>
+        <li>Led end-to-end engineering design, installation, project management, and commissioning of commercial and industrial-scale solar PV systems ranging from 100kW to 10MW, including carports, rooftop, ground-mounted, and hybrid configurations.</li>
+        <li>Developed and reviewed detailed system layouts, SLDs, BOMs, cable sizing, and energy yield reports using PVsyst, Helioscope, PV*SOL, and AutoCAD.</li>
+        <li>Conducted comprehensive technical feasibility studies and load assessments to support proposal development and project acquisition for PV Solar and Hydrogen Energy.</li>
+        <li>Provided accurate cost estimation and techno-commercial proposals for national and international tenders, reducing bid-preparation time by 20%.</li>
+        <li>Integrated grid-tied PV systems with diesel gensets and battery energy storage solutions (BESS) while complying with IEC, IEEE, and local grid standards.</li>
+        <li>Maintained high standards of documentation for QA/QC processes, site commissioning protocols, and client handover packages.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="role">Design Expert &amp; CRM</div>
+        <div class="company">Ontario Net Zero · Canada</div>
+        <div class="date">Feb 2024 – May 2025</div>
+      </div>
+      <ul>
+        <li>Delivered high-accuracy solar PV system designs (residential and commercial) using PVsyst, SketchUp, Solargraf, and AutoCAD, ensuring optimal energy yield and ROI.</li>
+        <li>Leveraged advanced CRM platforms (HubSpot, Salesforce) to manage the entire design lifecycle from client inquiry to project completion.</li>
+        <li>Conducted detailed site assessments using remote tools (satellite imagery, LIDAR data, 3D modeling) to develop shading analyses and layout optimizations.</li>
+        <li>Coordinated closely with international sales, engineering, and compliance teams to deliver tailored solar solutions under tight deadlines.</li>
+        <li>Implemented standardized templates and QA processes to streamline proposal generation and reduce design time by 30%.</li>
+        <li>Supported training and onboarding of junior designers and interns on CRM best practices and solar simulation tools.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="role">Electrical Engineer</div>
+        <div class="company">Al-Barkat Rice Mills · Electricity Generation Plant</div>
+        <div class="date">Mar 2023 – Jan 2024</div>
+      </div>
+      <ul>
+        <li>Maintained and supported electrical systems at an electricity generation plant, contributing to reliable plant operation.</li>
+        <li>Applied strong analytical and teamwork skills across critical plant projects, maintaining positive working relationships with colleagues and clients.</li>
+        <li>Provided ongoing electrical engineering support to the facility, working alongside operations and management teams.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="role">Manager Designs &amp; Estimation / Asst. Design &amp; Operation Manager</div>
+        <div class="company">NRTC Energies Pvt Ltd · Pakistan</div>
+        <div class="date">Feb 2021 – Mar 2023</div>
+      </div>
+      <ul>
+        <li>Led design of multi-megawatt solar PV systems for commercial and industrial clients.</li>
+        <li>Developed SLDs, layouts, and technical documents using PVsyst, AutoCAD, and Excel.</li>
+        <li>Supervised junior engineers and ensured compliance with local and international standards.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="role">Apprentice (Electrical)</div>
+        <div class="company">Fauji Fertilizer Bin Qasim Ltd · Karachi</div>
+        <div class="date">Jan 2018 – Jan 2020</div>
+      </div>
+      <ul>
+        <li>Applied hazardous area classification and HSE-compliant technical standards in a chemical/fertilizer plant environment, completing skill development courses in protection relays, VFDs, motor protection, and transformer oil testing.</li>
+        <li>Worked across power distribution, motor control centres, switchgear, and fire alarm systems, contributing to protection relay upgrade projects and MV/LV cabling and switchgear installation.</li>
+        <li>Carried out daily inspection and troubleshooting of substation and distribution equipment, coordinating with plant operations to resolve technical queries.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-05</span><span>PROFESSIONAL PROJECTS</span></div>
+    <h2 class="sheet-title">What I've Built</h2>
+    <div class="proj-grid">
+      <div class="proj-card"><div class="cap">12MW</div><div class="site">Fatima Group, Multan</div><div class="scope">DESIGNING</div></div>
+      <div class="proj-card"><div class="cap">11MW</div><div class="site">FCML Multan</div><div class="scope">DESIGNING · HT LINE TERMINATION</div></div>
+      <div class="proj-card"><div class="cap">10MW</div><div class="site">Shaheen Steel</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION</div></div>
+      <div class="proj-card"><div class="cap">7.5MW</div><div class="site">Sapphire Textile Mills, Unit 5–7</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION · HT LINE</div></div>
+      <div class="proj-card"><div class="cap">7.3MW</div><div class="site">Style Textiles Pvt Ltd</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION · HT LINE</div></div>
+      <div class="proj-card"><div class="cap">3MW</div><div class="site">SPD — Ground-Mounted</div><div class="scope">DESIGN · INSTALLATION PENDING</div></div>
+      <div class="proj-card"><div class="cap">1MW</div><div class="site">Mazhar Lines</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION · HT LINE</div></div>
+      <div class="proj-card"><div class="cap">1MW</div><div class="site">Naval Headquarter</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION</div></div>
+      <div class="proj-card"><div class="cap">515kW</div><div class="site">Rooftop System</div><div class="scope">DESIGNED · INSTALLATION PENDING</div></div>
+      <div class="proj-card"><div class="cap">475kW</div><div class="site">Golf Club Car Parking Sheds <span style="color:var(--ink-faint)">(of 1MW total)</span></div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION</div></div>
+      <div class="proj-card"><div class="cap">324kW</div><div class="site">Zalmi House (Haier Group)</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION · GENSET</div></div>
+      <div class="proj-card"><div class="cap">250kW</div><div class="site">FC HQ Turbat, Balochistan</div><div class="scope">DESIGN · INSTALL · TEST · COMMISSION</div></div>
+    </div>
+    <div class="proj-note">+ 250+ residential systems (5kW–100kW), on-grid &amp; hybrid, designed and commissioned across Pakistan · plus 0.5MW at Chitral Lines</div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-06</span><span>EDUCATION &amp; REGISTRATION</span></div>
+    <h2 class="sheet-title">Academic Background</h2>
+    <div class="edu-row">
+      <div class="edu-card">
+        <div class="date">2024 – 2025 · COMPLETED APRIL 2025</div>
+        <h4>MSc Artificial Intelligence</h4>
+        <div class="school">National College of Ireland, Dublin</div>
+        <p>Applied machine learning and AI methodologies alongside core engineering practice.</p>
+      </div>
+      <div class="edu-card">
+        <div class="date">GRADUATED 2020</div>
+        <h4>B.Sc. Electrical Engineering</h4>
+        <div class="school">Sharif College of Engineering and Technology, Lahore — affiliated with UET Lahore</div>
+        <p>Meets minimum degree qualification in Electrical Engineering requirement.</p>
+      </div>
+    </div>
+    <div class="reg-strip">REGISTERED ENGINEER · Pakistan Engineering Council · Reg. No. ELECT/86918 · February 2021</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-07</span><span>ADDITIONAL INFORMATION</span></div>
+    <h2 class="sheet-title">Achievements &amp; Development</h2>
+    <div class="add-grid">
+      <div class="add-card">
+        <h4>LANGUAGES</h4>
+        <p>English — Fluent</p>
+        <p>Urdu / Punjabi — Native</p>
+      </div>
+      <div class="add-card">
+        <h4>ACHIEVEMENT</h4>
+        <p>RoboWar Runner-Up, HITEC University (2018)</p>
+      </div>
+      <div class="add-card">
+        <h4>PROFESSIONAL DEVELOPMENT</h4>
+        <p>National Workshop on Smart Grid — Empowering Engineers for Future Grids, IEEEP, University of Engineering &amp; Technology, Lahore (2017)</p>
+      </div>
+      <div class="add-card" style="grid-column:1/-1">
+        <h4>EARLIER INTERNSHIPS</h4>
+        <li>Intern, Smart Grid Management with AI — NRTC Energies Pvt Ltd (Oct–Dec 2020)</li>
+        <li>Intern — Ch. Basharat Ali &amp; Co (Jul–Oct 2020)</li>
+        <li>Electrical Intern, Distribution Transformers Dept — Pak Elektron Limited (PEL) (Jul–Aug 2019)</li>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sheet-label"><span class="dwg">DWG-08</span><span>CONTACT</span></div>
+    <h2 class="sheet-title">Get In Touch</h2>
+    <p style="color:var(--ink-muted); max-width:560px; margin-bottom:34px;">Open to Electrical Engineering and Solar PV Design roles across Ireland and the EU. Willing to pursue Authorised Person (AP) qualification as required.</p>
+    <div class="contact-grid">
+      <div class="contact-card"><div><div class="k">EMAIL</div><a class="v" href="mailto:muhusama67@gmail.com">muhusama67@gmail.com</a></div></div>
+      <div class="contact-card"><div><div class="k">PHONE</div><a class="v" href="tel:+353892706949">+353 89 270 6949</a></div></div>
+      <div class="contact-card"><div><div class="k">LOCATION</div><div class="v">Dundalk, Co. Louth, Ireland</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Designed &amp; built by Muhammad Usama · <span class="mark">2026</span></div>
+</footer>
+
+</body>
+</html>
